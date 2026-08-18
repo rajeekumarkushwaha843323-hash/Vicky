@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEWSHUB — Creator News Network</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#17202d;font-family:Arial,Helvetica,sans-serif}
+:root{--red:#e21b23;--dark:#101827;--blue:#2563eb;--muted:#667085;--line:#e4e7ec}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.head{max-width:1400px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}.logo{font-size:25px;font-weight:900;white-space:nowrap}.logo span{color:var(--red)}
+.search{flex:1;display:flex;max-width:620px;margin:auto}.search input{width:100%;padding:11px 15px;border:1px solid #d8dde6;border-radius:10px 0 0 10px;outline:0}.search button{border:0;background:var(--red);color:white;padding:0 18px;border-radius:0 10px 10px 0}
+.hbtn{border:0;background:var(--dark);color:white;padding:10px 14px;border-radius:10px;font-weight:bold}.avatar{width:38px;height:38px;border-radius:50%;background:#dfe7f3;display:grid;place-items:center;font-weight:bold}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:65px;z-index:45}.nav{max-width:1400px;margin:auto;display:flex;overflow:auto}.nav button{border:0;background:#fff;padding:13px 16px;white-space:nowrap;font-weight:700;color:#475467}.nav button.active{color:var(--red);box-shadow:inset 0 -3px var(--red)}
+.wrap{max-width:1400px;margin:auto;padding:18px}.breaking{background:var(--dark);color:#fff;border-radius:10px;padding:11px 15px;display:flex;gap:12px}.breaking b{color:#ff4d55}.layout{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 18px #17202d0b}.hero{overflow:hidden}.heroimg{height:340px;background:linear-gradient(135deg,#17243a,#c51b24);display:grid;place-items:center;color:#fff;font-size:55px}.body{padding:18px}.tag{font-size:11px;font-weight:900;color:var(--red);background:#fff0f0;padding:5px 8px;border-radius:6px}.hero h1{font-size:34px;margin:12px 0}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:18px}.news{overflow:hidden}.thumb{height:170px;background:linear-gradient(135deg,#dae2ee,#9daec3);display:grid;place-items:center;font-size:45px}.news h3{margin:9px 0;font-size:19px}.meta{display:flex;justify-content:space-between;color:#98a2b3;font-size:12px;margin-top:12px}
+.side{padding:16px}.side h3{margin-top:0}.trend{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.num{font-size:25px;font-weight:900;color:#cbd2dc}
+.section{margin-top:25px}.section h2{margin:0 0 13px}.creator{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.creatorbox{padding:18px}.creatorbox .avatar{margin-bottom:10px}.creatorbox h3{margin:4px 0}.creatorbox button{margin-top:10px}
+.ai{background:linear-gradient(135deg,#0b1422,#172a44);color:white;padding:20px;border-radius:18px}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.tools button{background:#172940;border:1px solid #2c4564;color:#fff;border-radius:10px;padding:12px;text-align:left}.tools button:hover{border-color:#ff4d55}.aiout{width:100%;min-height:170px;background:#07101b;color:white;border:1px solid #2d425b;border-radius:10px;padding:14px}
+.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:17px}.metric b{font-size:25px;display:block}.metric small{color:var(--muted)}
+.paper{background:#fffdf3;border:1px solid #d8cfb9;padding:25px;margin-top:15px}.mast{text-align:center;border-bottom:4px double #111;padding-bottom:12px}.mast h2{font:900 42px Georgia;margin:0}.papergrid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:20px}.paper h1,.paper h2,.paper h3,.paper p{font-family:Georgia,serif}.paper p{line-height:1.7}
+footer{background:#0b1220;color:#fff;text-align:center;padding:35px 20px;margin-top:35px}.contact{color:#cbd5e1}.contact b{color:#ffd166}.owner{font-size:22px;font-weight:900;margin-top:13px}
+.modal{position:fixed;inset:0;background:#0009;z-index:100;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:20px}.close{float:right;border:0;border-radius:8px;padding:7px}.field{margin:11px 0}.field label{display:block;font-weight:800;font-size:13px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d5dbe5;border-radius:9px}.field textarea{min-height:130px}.primary{border:0;background:var(--red);color:white;padding:12px 16px;border-radius:9px;font-weight:bold}.toast{display:none;position:fixed;bottom:18px;right:18px;background:#101827;color:#fff;padding:13px 17px;border-radius:10px;z-index:200}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,1fr)}.creator{grid-template-columns:1fr 1fr}.dashboard{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.head{flex-wrap:wrap}.search{order:3;flex-basis:100%}.grid,.creator{grid-template-columns:1fr}.hero h1{font-size:27px}.heroimg{height:220px}.papergrid{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}.nav{top:115px}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<div class="logo">NEWS<span>HUB</span> <small style="font-size:10px">CREATOR</small></div>
+<div class="search"><input id="search" placeholder="Search news, creators, city..."><button onclick="searchNews()">Search</button></div>
+<button class="hbtn" onclick="openModal('upload')">＋ Create</button><div class="avatar">VK</div>
+</div></header>
+
+<nav><div class="nav" id="nav">
+<button class="active" onclick="filter('all',this)">Home</button><button onclick="filter('city',this)">🏙 City</button><button onclick="filter('village',this)">🌾 Village</button><button onclick="filter('state',this)">🏛 State</button><button onclick="filter('country',this)">🇮🇳 Country</button><button onclick="filter('world',this)">🌍 World</button><button onclick="filter('sports',this)">🏏 Sports</button><button onclick="filter('business',this)">💼 Business</button><button onclick="filter('tech',this)">💻 Tech</button><button onclick="filter('entertainment',this)">🎬 Entertainment</button>
+</div></nav>
+
+<main class="wrap">
+<div class="breaking"><b>🔴 BREAKING</b><span id="ticker">Latest updates from the NewsHub creator network.</span></div>
+
+<div class="layout">
+<div>
+<section class="card hero">
+<div class="heroimg">📰</div>
+<div class="body"><span class="tag">TOP STORY</span><h1 id="heroTitle">News creators की नई digital newsroom</h1><p class="muted" id="heroDesc">Creator अपना channel बनाकर news, photos और videos publish कर सकते हैं। Readers categories, creators और trending stories के जरिए खबरें देख सकते हैं।</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="primary" onclick="openModal('upload')">📰 Publish News</button><button class="hbtn" onclick="document.getElementById('ai').scrollIntoView()">🤖 AI Studio</button></div></div>
+</section>
+<div class="section"><h2>🔥 Latest & Trending</h2><div class="grid" id="newsGrid"></div></div>
+</div>
+
+<aside class="card side"><h3>🔥 Trending</h3><div id="trending"></div><hr><h3>👤 Creator Channels</h3><div class="trend"><div class="avatar">NC</div><div><b>News Creator</b><br><small>12.4K followers</small></div></div><div class="trend"><div class="avatar">LC</div><div><b>Local Creator</b><br><small>8.7K followers</small></div></div></aside>
+</div>
+
+<section class="section"><h2>🎥 Creator News Channels</h2><div class="creator" id="creators"></div></section>
+
+<section class="section ai" id="ai"><h2>🤖 AI Creator News Studio</h2><p style="color:#aebbd0">Creator के लिए professional news-production tools.</p>
+<div class="tools">
+<button onclick="ai('headline')">✨ Headline Generator</button><button onclick="ai('article')">✍️ News Writer</button><button onclick="ai('summary')">📌 Summary</button><button onclick="ai('breaking')">🚨 Breaking News</button>
+<button onclick="ai('seo')">🎯 SEO Title</button><button onclick="ai('caption')">📱 Social Caption</button><button onclick="ai('hash')">#️⃣ Hashtags</button><button onclick="ai('anchor')">🎤 Anchor Script</button>
+<button onclick="ai('thumbnail')">🖼 Thumbnail Prompt</button><button onclick="ai('translate')">🌐 Translate</button><button onclick="ai('keywords')">🔎 Keywords</button><button onclick="makePaper()">🗞 Newspaper Maker</button>
+</div><textarea id="aiout" class="aiout" placeholder="AI result..."></textarea><br><button class="primary" style="margin-top:9px" onclick="copyAI()">Copy</button></section>
+
+<section class="section"><h2>📊 Creator Dashboard</h2><div class="dashboard"><div class="card metric"><b>24.8K</b><small>Views</small></div><div class="card metric"><b>3.2K</b><small>Followers</small></div><div class="card metric"><b>186</b><small>Likes</small></div><div class="card metric"><b>42</b><small>Published News</small></div></div></section>
+
+<section class="section"><h2>🗞 Full Newspaper Mode</h2><div class="paper" id="paper"><div class="mast"><h2>THE DAILY NEWS</h2><small>TRUTH • FACTS • UPDATES</small></div><div class="papergrid"><div><h1>Today's Main Story</h1><p>NewsHub के latest creator stories newspaper layout में यहाँ दिखाई जाएँगी।</p></div><div><h3>Quick News</h3><p>City • Village • State • Country</p></div></div></div><button class="hbtn" style="margin-top:10px" onclick="printPaper()">🖨 Print / Save PDF</button></section>
+</main>
+
+<footer><div class="contact">📩 Contact Us: <b>indian_ladka_stm_wala</b></div><div class="owner">Vicky Kumar</div><div style="color:#8492a6;margin-top:7px">© 2026 NewsHub Creator Network</div></footer>
+
+<div class="modal" id="upload"><div class="modalbox"><button class="close" onclick="closeModal('upload')">✕</button><h2>📤 Creator Publish Studio</h2><div class="field"><label>Headline</label><input id="mt"></div><div class="field"><label>Content Type</label><select id="type"><option>News Article</option><option>Short Video</option><option>Photo News</option></select></div><div class="field"><label>Category</label><select id="mc"><option value="city">City</option><option value="village">Village</option><option value="state">State</option><option value="country">Country</option><option value="world">World</option><option value="sports">Sports</option><option value="business">Business</option><option value="tech">Tech</option><option value="entertainment">Entertainment</option></select></div><div class="field"><label>News / Video Description</label><textarea id="md"></textarea></div><div class="field"><label>Upload Media</label><input type="file" accept="image/*,video/*"></div><button class="primary" onclick="publish()">🚀 Publish</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const base=[
+{c:'country',t:'देश की आज की प्रमुख खबरों पर एक नज़र',d:'राष्ट्रीय स्तर की महत्वपूर्ण खबरों और updates का demo article।'},
+{c:'city',t:'शहर में नई community initiative की शुरुआत',d:'स्थानीय लोगों से जुड़ी उपयोगी city news और community update।'},
+{c:'village',t:'गाँव की नई पहल से लोगों को मिलेगा फायदा',d:'ग्रामीण क्षेत्र से जुड़ी community news और स्थानीय गतिविधि।'},
+{c:'state',t:'राज्य की प्रमुख खबरें और जरूरी updates',d:'State level पर महत्वपूर्ण घटनाओं का संक्षिप्त समाचार।'},
+{c:'sports',t:'Sports जगत का नया बड़ा अपडेट',d:'खेल जगत की latest जानकारी और प्रमुख developments।'},
+{c:'tech',t:'AI और Technology की दुनिया में नया बदलाव',d:'Technology और AI से जुड़ी नई जानकारी।'}
+];let news=[...base];
+const creators=[['NC','News Creator','12.4K'],['LC','Local Creator','8.7K'],['BC','Bihar Creator','5.2K']];
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[x]))}
+function render(list=news){
+document.getElementById('newsGrid').innerHTML=list.map((n,i)=>`<article class="card news"><div class="thumb">${i%2?'🎥':'📰'}</div><div class="body"><span class="tag">${esc(n.c.toUpperCase())}</span><h3>${esc(n.t)}</h3><p class="muted">${esc(n.d)}</p><div class="meta"><span>👤 Creator</span><span>❤️ ${20+i*7} • 💬 ${4+i}</span></div></div></article>`).join('');
+document.getElementById('trending').innerHTML=list.slice(0,5).map((n,i)=>`<div class="trend"><span class="num">${i+1}</span><div><b>${esc(n.t)}</b><br><small>${esc(n.c)} News</small></div></div>`).join('');
+document.getElementById('creators').innerHTML=creators.map(c=>`<div class="card creatorbox"><div class="avatar">${c[0]}</div><h3>${c[1]}</h3><div class="muted">${c[2]} followers</div><button class="hbtn" onclick="toast('Following ${c[1]}')">＋ Follow</button></div>`).join('');
+}
+function filter(c,b){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(c==='all'?news:news.filter(n=>n.c===c))}
+function searchNews(){let q=document.getElementById('search').value.toLowerCase();render(!q?news:news.filter(n=>(n.t+n.d+n.c).toLowerCase().includes(q)))}
+document.getElementById('search').addEventListener('keydown',e=>e.key==='Enter'&&searchNews());
+function publish(){let t=document.getElementById('mt').value.trim(),d=document.getElementById('md').value.trim(),c=document.getElementById('mc').value;if(!t||!d)return toast('Headline और content भरें');news.unshift({t,d,c});render();document.getElementById('heroTitle').textContent=t;document.getElementById('heroDesc').textContent=d;document.getElementById('paper').innerHTML=`<div class="mast"><h2>THE DAILY NEWS</h2><small>TRUTH • FACTS • UPDATES</small></div><div class="papergrid"><div><h1>${esc(t)}</h1><p>${esc(d)}</p></div><div><h3>Category</h3><p>${esc(c.toUpperCase())} NEWS</p><hr><p>Creator Published</p></div></div>`;closeModal('upload');toast('Published successfully!')}
+const out={headline:'AI HEADLINE IDEAS\\n\\n1. बड़ी खबर: सामने आया महत्वपूर्ण अपडेट\\n2. लोगों की नजरें इस खबर पर\\n3. आज की प्रमुख खबर: जानिए पूरा मामला\\n\\nFacts verify करने के बाद final headline चुनें।',article:'AI NEWS WRITER\\n\\nआज एक महत्वपूर्ण खबर सामने आई है। उपलब्ध जानकारी के अनुसार इस विषय पर चर्चा तेज है।\\n\\nFinal publication से पहले official source, date, location और facts verify करें।',summary:'AI SUMMARY\\n\\nयह खबर एक महत्वपूर्ण update से जुड़ी है। मुख्य जानकारी को आसान और छोटे format में प्रस्तुत किया गया है।',breaking:'🚨 BREAKING NEWS\\n\\nBREAKING: महत्वपूर्ण अपडेट सामने आया है।\\nस्थान: [Location]\\nसमय: [Time]\\nस्रोत: [Verified Source]\\n\\nPublish से पहले facts verify करें।',seo:'SEO HEADLINE\\n\\nLatest Update: पूरी खबर, ताजा जानकारी और जरूरी तथ्य\\n\\nKeywords: latest news, breaking news, India news, local news',caption:'📱 SOCIAL CAPTION\\n\\n📰 बड़ी खबर सामने आई है!\\nपूरी जानकारी के लिए खबर पढ़ें।\\n\\nFollow for verified updates. 🔔',hash:'#News #BreakingNews #IndiaNews #LocalNews #CityNews #VillageNews #StateNews #LatestNews #NewsUpdate',anchor:'🎤 NEWS ANCHOR SCRIPT\\n\\nनमस्कार, आप देख रहे हैं आज की प्रमुख खबरें।\\nसबसे पहले जानते हैं मुख्य अपडेट।\\n\\n[Headline]\\n[Verified facts]\\n[Official response]\\n\\nनए अपडेट के लिए जुड़े रहिए।',thumbnail:'🖼 THUMBNAIL PROMPT\\n\\nPremium cinematic news thumbnail, realistic newsroom, bold Hindi headline area, dramatic but factual composition, high contrast, 16:9, clean typography, no watermark.',translate:'🌐 TRANSLATION HELPER\\n\\nHindi: आज की प्रमुख खबर सामने आई है।\\nEnglish: Today’s major news update has emerged.',keywords:'🔎 KEYWORDS\\n\\nlatest news, breaking update, local news, city news, village news, state news, India news, verified news'};
+function ai(x){document.getElementById('aiout').value=out[x]||'';toast('AI result तैयार है')}
+function copyAI(){navigator.clipboard?.writeText(document.getElementById('aiout').value);toast('Copied')}
+function makePaper(){let n=news[0];document.getElementById('paper').innerHTML=`<div class="mast"><h2>THE DAILY NEWS</h2><small>TRUTH • FACTS • UPDATES</small></div><div class="papergrid"><div><h1>${esc(n.t)}</h1><p>${esc(n.d)}</p></div><div><h3>Latest</h3><p>City • Village • State • Country</p></div></div>`;toast('Newspaper तैयार')}
+function printPaper(){let w=open('','_blank');w.document.write('<html><body style="font-family:Georgia;padding:40px">'+document.getElementById('paper').innerHTML+'</body></html>');w.document.close();w.print()}
+function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}function toast(s){let x=document.getElementById('toast');x.textContent=s;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+render();
+</script>
+</body>
+</html>
